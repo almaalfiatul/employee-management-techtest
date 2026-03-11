@@ -6,6 +6,7 @@ import { EmployeeService } from '../../services/employee.service';
 import { LucideAngularModule } from 'lucide-angular';
 import { EmployeeFormComponent } from "./employee-form/employee-form.component";
 import { DashboardStateService } from '../../services/dashboard-state.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-dashboard',
@@ -137,11 +138,34 @@ export class DashboardComponent implements OnInit {
   }
 
   onDelete(employee: any) {
-    if (confirm(`Are you sure you want to delete Alma?" ${employee.firstName} ${employee.lastName}?`)) {
-      this.userService.deleteUser(employee.id).then(() => {
-        this.getListEmployee(); 
-      });
-    }
+    Swal.fire({
+      title: 'Delete Employee?',
+      text: `Are you sure you want to delete ${employee.firstName} ${employee.lastName}?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626', // merah
+      cancelButtonColor: '#6b7280',  // abu
+      confirmButtonText: 'Delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
+
+      if (result.isConfirmed) {
+        this.userService.deleteUser(employee.id).then(() => {
+
+          Swal.fire({
+            icon: 'error',
+            title: 'Deleted',
+            text: 'Employee successfully deleted',
+            timer: 1500,
+            showConfirmButton: false
+          });
+
+          this.getListEmployee();
+        });
+
+      }
+
+    });
   }
 
   openAddModal() {

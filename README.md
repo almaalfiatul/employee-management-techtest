@@ -1,39 +1,88 @@
 # EmployeeManagement
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+This project was generated with Angular CLI version 17.3.17.
 
-# Firebase Integration
+## Firebase Integration
 
 This project uses Firebase for authentication and data storage.
 
-# Login Credentials (Testing Purpose)
+## Login Credentials (Testing Purpose)
 
-Email: admin@tes.com
-
+Email: [admin@tes.com](mailto:admin@tes.com)
 Password: admin123
 
-Before running the project, make sure your Firebase configuration is set properly in the src/environments/environment.ts file.
+Before running the project, make sure your Firebase configuration is set properly in the `src/environments/environment.ts` file.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+# Implemented Features
 
-## Code scaffolding
+The following requirements have been successfully implemented in this project:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 1. Login Page
+
+* Login page with **username and password input fields**.
+* Login validation implemented (for functional demonstration using **hardcoded credentials**).
+* Navigation to the main application page after successful login.
+* Form validation to ensure username and password are filled before login.
+
+## 2. Employee List Page
+
+* Displays **100+ dummy employee data**.
+* Table features:
+
+  * **Pagination**
+  * **Sorting**
+  * **Searching with at least 2 parameters using AND rule**
+* Ability to **select the number of rows per page**.
+* **Add Employee button** that navigates to the Add Employee Page.
+* **Action column** containing:
+
+  * Edit button → shows **yellow notification**
+  * Delete button → shows **red notification**
+
+## 3. Add Employee Page
+
+* Form to add a new employee with all fields **mandatory**.
+* **Birth Date input** uses a **date picker** with validation so the date **cannot exceed today**.
+* **Email field** includes email format validation.
+* **Basic Salary field** accepts **numeric input only**.
+* **Group field** uses a **dropdown with search functionality**.
+* Dropdown contains **10 dummy group names**.
+* Buttons:
+
+  * **Save** → saves employee data
+  * **Cancel** → navigates back to Employee List Page.
+
+## 4. Employee Detail Page
+
+* Displays **detailed information of a selected employee**.
+* Data formatting applied:
+
+  * Example: **Basic Salary displayed as currency format (Rp. xx.xxx,xx)**.
+* **OK button** navigates back to the Employee List Page.
+* Previous **search state is preserved** when returning to the Employee List Page.
+
+---
+
+## Development Server
+
+Run:
+
+ng serve
+
+Navigate to:
+
+http://localhost:4200/
+
+The application will automatically reload if you change any of the source files.
+
+---
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run:
 
-## Running unit tests
+ng build
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Build artifacts will be stored in the `dist/` directory.

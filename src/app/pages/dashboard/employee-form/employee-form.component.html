@@ -17,7 +17,7 @@
                     #username="ngModel"
                     required
                 />
-                <div *ngIf="username.invalid && username.touched" class="text-red-500 text-sm">
+                <div class="text-red-500" *ngIf="username.invalid && username.touched" class="text-red-500 text-sm">
                     First name is required
                 </div>
             </div>
@@ -31,7 +31,7 @@
                     #email="ngModel"
                     required
                 />
-                <div *ngIf="email.invalid && email.touched" class="text-red-500 text-sm">
+                <div class="text-red-500" *ngIf="email.invalid && email.touched" class="text-red-500 text-sm">
                     Email is required
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     #firstName="ngModel"
                     required
                 />
-                <div *ngIf="firstName.invalid && firstName.touched" class="text-red-500 text-sm">
+                <div class="text-red-500" *ngIf="firstName.invalid && firstName.touched" class="text-red-500 text-sm">
                     First name is required
                 </div>
             </div>
@@ -62,7 +62,7 @@
                     #lastName="ngModel"
                     required
                 />
-                <div *ngIf="lastName.invalid && lastName.touched" class="text-red-500 text-sm">
+                <div class="text-red-500" *ngIf="lastName.invalid && lastName.touched" class="text-red-500 text-sm">
                     Last Name is required
                 </div>
             </div>
@@ -88,7 +88,7 @@
                     #basicSalary="ngModel"
                     required
                 />
-                <div *ngIf="basicSalary.invalid && basicSalary.touched" class="text-red-500 text-sm">
+                <div class="text-red-500" *ngIf="basicSalary.invalid && basicSalary.touched" class="text-red-500 text-sm">
                     Basic salary is required
                 </div>
             </div>
@@ -118,7 +118,7 @@
                     <option value="Product Manager">Product Manager</option>
                     <option value="System Analyst">System Analyst</option>
                 </select>
-                <div *ngIf="group.invalid && (group.touched || form.submitted)" class="error">
+                <div class="text-red-500" *ngIf="group.invalid && (group.touched || form.submitted)" class="error">
                     Group wajib diisi
                 </div>
             </div>
@@ -137,7 +137,7 @@
                     <option value="Active">Active</option>
                     <option value="Non-Active">Non-Active</option>
                 </select>
-                <div *ngIf="status.invalid && (status.touched || form.submitted)" class="error">
+                <div class="text-red-500" *ngIf="status.invalid && (status.touched || form.submitted)" class="error">
                     Status is required
                 </div>
             </div>
@@ -154,7 +154,7 @@
                     #description="ngModel"
                     required
                 ></textarea>
-                <div *ngIf="description.invalid && (description.touched || form.submitted)" class="error">
+                <div class="text-red-500" *ngIf="description.invalid && (description.touched || form.submitted)" class="error">
                     Description is required
                 </div>
             </div>
